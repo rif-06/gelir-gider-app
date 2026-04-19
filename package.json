@@ -1,0 +1,34 @@
+{
+  "name": "gelir-gider-app",
+  "version": "1.0.0",
+  "description": "Aylık Gelir ve Gider Takip Uygulaması",
+  "main": "main.js",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "build": "vite build && electron-builder",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.0",
+    "concurrently": "^8.0.0",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0",
+    "vite": "^5.0.0",
+    "wait-on": "^7.0.0"
+  },
+  "dependencies": {
+    "date-fns": "^3.0.0",
+    "sql.js": "^1.12.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "recharts": "^2.10.0"
+  },
+  "build": {
+    "appId": "com.gelir-gider.app",
+    "productName": "Gelir Gider Takip",
+    "files": ["dist/**/*", "main.js", "preload.js"],
+    "win": { "target": "nsis" },
+    "mac": { "target": "dmg" },
+    "linux": { "target": "AppImage" }
+  }
+}
