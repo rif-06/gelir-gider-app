@@ -59,8 +59,12 @@ function createWindow() {
     webPreferences: { preload: path.join(__dirname,'preload.js'), contextIsolation:true, nodeIntegration:false },
     title: 'Gelir & Gider Takip',
   });
-  if (process.env.NODE_ENV === 'development') {
+  // Geliştirme modu kontrolü: paketlenmemiş (dev) durumda Vite sunucusunu kullan.
+  // Bu, Windows'ta NODE_ENV ayarlamak zorunda kalmadan düzgün çalışır.
+  const isDev = !app.isPackaged;
+  if (isDev) {
     mainWindow.loadURL('http://localhost:5173');
+    mainWindow.webContents.openDevTools();
   } else {
     mainWindow.loadFile(path.join(__dirname,'dist','index.html'));
   }

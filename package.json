@@ -4,7 +4,8 @@
   "description": "Aylık Gelir ve Gider Takip Uygulaması",
   "main": "main.js",
   "scripts": {
-    "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && electron .\"",
+    "start": "npm run dev",
     "build": "vite build && electron-builder",
     "preview": "vite preview"
   },
